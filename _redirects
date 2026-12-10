@@ -1,0 +1,3 @@
+# Cloudflare redirect rules. html_handling is "none" in wrangler.jsonc, so
+# pages are only served at their .html address and / needs sending to index.html.
+/ /index.html 301

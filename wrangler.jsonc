@@ -1,0 +1,20 @@
+{
+    "$schema": "./node_modules/wrangler/config-schema.json",
+    "name": "past-the-plateau",
+    "compatibility_date": "2026-12-10",
+    // The site is static, so the Worker has no script and only serves these
+    // files. pnpm run deploy runs build.sh first.
+    "assets": {
+        "directory": "./site",
+        // Serve page.html at /page.html as is. The default redirects it to /page.
+        "html_handling": "none",
+    },
+    "routes": [
+        {
+            "pattern": "past-the-plateau.noahpn.dev",
+            "custom_domain": true,
+        },
+    ],
+    "workers_dev": false,
+    "preview_urls": false,
+}

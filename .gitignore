@@ -1,0 +1,7 @@
+# build output
+site/
+# local Cloudflare runtime state
+.wrangler/
+
+# dependencies
+node_modules/
