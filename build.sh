@@ -6,21 +6,39 @@ cd "$(dirname "$0")"
 
 rm -rf site
 mkdir -p site
-cp style.css _redirects site/
+cp -r style.css _redirects fonts site/
 
 # Copy images and other non-Markdown files, keeping their folders.
 (cd content && find . -type f ! -name '*.md' ! -path './.obsidian/*' -exec cp --parents {} ../site/ \;)
 
+# Prints a page's title as HTML, read from its YAML front matter.
+title_of() {
+  pandoc "$1" --from commonmark_x --to html5 --template <(printf '%s\n' '$title$')
+}
+
 find content -name '*.md' ! -path 'content/.obsidian/*' -print0 |
   while IFS= read -r -d '' page; do
-    rel=${page#content/}        # part-1/hello-world.md
-    out=site/${rel%.md}.html    # site/part-1/hello-world.html
-    dir=$(dirname "$rel")       # part-1, or "." for top-level pages
+    rel=${page#content/}        # chapter-1.md, or folder/page.md
+    out=site/${rel%.md}.html    # site/chapter-1.html
+    dir=$(dirname "$rel")       # "." for top-level pages
 
     # Relative path from this page back to the site root: "" or "../" or "../../"
     root=""
     if [[ $dir != . ]]; then
       root=$(sed -E 's#[^/]+#..#g; s#$#/#' <<< "$dir")
+    fi
+
+    # Chapters link to the chapters numbered one before and one after, when those exist.
+    nav=()
+    if [[ $rel =~ ^chapter-([0-9]+)\.md$ ]]; then
+      n=${BASH_REMATCH[1]}
+      nav+=(--variable chapter=true)
+      for side in prev next; do
+        if [[ $side == prev ]]; then m=$((n - 1)); else m=$((n + 1)); fi
+        if [[ -f content/chapter-$m.md ]]; then
+          nav+=(--variable "$side=chapter-$m.html" --variable "$side-title=$(title_of "content/chapter-$m.md")")
+        fi
+      done
     fi
 
     mkdir -p "$(dirname "$out")"
@@ -29,8 +47,10 @@ find content -name '*.md' ! -path 'content/.obsidian/*' -print0 |
       --to html5 \
       --template template.html \
       --lua-filter links.lua \
+      --highlight-style highlight.theme \
       --metadata lang=en-CA \
       --variable root="$root" \
+      "${nav[@]}" \
       --output "$out"
   done
 

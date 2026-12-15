@@ -1,1 +1,293 @@
-/* Site styles. Code highlighting colours come from pandoc and are added to each page's <head>. */
+/* Site styles. Code highlighting colours come from pandoc and are added to each page's <head>.
+   Colours are still the browser's defaults. */
+
+/* Fonts: Atkinson Hyperlegible Next (text) and Mono (code), by the Braille Institute,
+   self-hosted from Fontsource under the SIL Open Font License 1.1 (see fonts/*-LICENSE.txt).
+   Each is one variable font per style, covering every weight. Each style is split into
+   two files; the browser only downloads latin-ext if a page uses those characters. */
+@font-face {
+    font-family: "Atkinson Hyperlegible Next";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 200 800;
+    src: url(fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2)
+        format("woff2");
+    unicode-range:
+        U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+        U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+        U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: "Atkinson Hyperlegible Next";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 200 800;
+    src: url(fonts/atkinson-hyperlegible-next-latin-ext-wght-normal.woff2)
+        format("woff2");
+    unicode-range:
+        U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+        U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+        U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+    font-family: "Atkinson Hyperlegible Next";
+    font-style: italic;
+    font-display: swap;
+    font-weight: 200 800;
+    src: url(fonts/atkinson-hyperlegible-next-latin-wght-italic.woff2)
+        format("woff2");
+    unicode-range:
+        U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+        U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+        U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: "Atkinson Hyperlegible Next";
+    font-style: italic;
+    font-display: swap;
+    font-weight: 200 800;
+    src: url(fonts/atkinson-hyperlegible-next-latin-ext-wght-italic.woff2)
+        format("woff2");
+    unicode-range:
+        U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+        U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+        U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+    font-family: "Atkinson Hyperlegible Mono";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 200 800;
+    src: url(fonts/atkinson-hyperlegible-mono-latin-wght-normal.woff2)
+        format("woff2");
+    unicode-range:
+        U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+        U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+        U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: "Atkinson Hyperlegible Mono";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 200 800;
+    src: url(fonts/atkinson-hyperlegible-mono-latin-ext-wght-normal.woff2)
+        format("woff2");
+    unicode-range:
+        U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+        U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+        U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+    font-family: "Atkinson Hyperlegible Mono";
+    font-style: italic;
+    font-display: swap;
+    font-weight: 200 800;
+    src: url(fonts/atkinson-hyperlegible-mono-latin-wght-italic.woff2)
+        format("woff2");
+    unicode-range:
+        U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+        U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+        U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: "Atkinson Hyperlegible Mono";
+    font-style: italic;
+    font-display: swap;
+    font-weight: 200 800;
+    src: url(fonts/atkinson-hyperlegible-mono-latin-ext-wght-italic.woff2)
+        format("woff2");
+    unicode-range:
+        U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+        U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+        U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Dark mode: follow the reader's system setting. The browser swaps its own default colours
+   (background, text, links), so the site stays plain in both modes. */
+:root {
+    color-scheme: light dark;
+}
+
+/* One readable column, centred, with breathing room on small screens.
+   If the font files fail to load, the system's own fonts take over (from modernfontstacks.com). */
+body {
+    max-width: 70ch;
+    margin: 0 auto;
+    padding: 0 1rem;
+    line-height: 1.6;
+    font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+}
+
+/* Browsers shrink monospace text by default; 1em keeps code the same size as the text around it. */
+code,
+kbd,
+samp,
+pre {
+    font-family:
+        "Atkinson Hyperlegible Mono", ui-monospace, "Cascadia Code",
+        "Source Code Pro", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+    font-size: 1em;
+}
+
+/* Headings are big, so body-text line spacing leaves gaps when they wrap. */
+h1,
+h2,
+h3,
+h4 {
+    line-height: 1.2;
+}
+
+/* Header: site name above the tag line, with a rule underneath. */
+header {
+    padding: 1rem 0;
+    border-bottom: 1px solid;
+}
+
+header p {
+    margin: 0;
+}
+
+header p:first-child {
+    font-size: 1.25rem;
+    font-weight: bold;
+}
+
+/* Footer: small print below a rule. */
+footer {
+    margin-top: 3rem;
+    padding: 1rem 0;
+    border-top: 1px solid;
+    font-size: 0.875rem;
+}
+
+/* Previous and next chapter links, top and bottom of each chapter.
+   Fixed columns keep "Contents" in the middle even when one side is missing. */
+.chapter-nav {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+
+.chapter-nav .prev {
+    grid-column: 1;
+}
+
+.chapter-nav .contents {
+    grid-column: 2;
+}
+
+.chapter-nav .next {
+    grid-column: 3;
+    text-align: end;
+}
+
+/* Long code lines scroll inside their box instead of widening the page. */
+pre {
+    overflow-x: auto;
+    padding: 1rem;
+    border: 1px solid;
+}
+
+/* Syntax highlighting colours: Eric Bailey's a11y-light and a11y-dark themes (MIT licence),
+   https://github.com/ericwbailey/a11y-syntax-highlighting, values from the highlight.js copies.
+   Pandoc tags each token with a two-letter class; each rule names the tokens it covers.
+   light-dark() picks the first colour in light mode and the second in dark mode.
+   ".sourceCode" outranks pandoc's own "code.sourceCode > span" rule, which resets colours. */
+
+/* Keywords and control flow: class, public, if, for, return */
+.sourceCode span:is(.kw, .cf) {
+    color: light-dark(#7928a1, #dcc6e0);
+}
+
+/* Types, built-in classes, numbers, constants, and annotations: int, void, String, 42, @Override */
+.sourceCode span:is(.dt, .bu, .dv, .bn, .fl, .cn, .at, .pp) {
+    color: light-dark(#aa5d00, #f5ab35);
+}
+
+/* Strings and characters, including escapes: "Hello", 'a', \n */
+.sourceCode span:is(.st, .ch, .vs, .ss, .sc) {
+    color: light-dark(#008000, #abe338);
+}
+
+/* Method names: main, println */
+.sourceCode span.fu {
+    color: light-dark(#007faa, #00e0e0);
+}
+
+/* Variables, errors, and alerts like TODO */
+.sourceCode span:is(.va, .er, .al) {
+    color: light-dark(#d91e18, #ffa07a);
+}
+
+/* Comments and documentation comments */
+.sourceCode span:is(.co, .do, .cv, .an, .in, .wa) {
+    color: light-dark(#696969, #d4d0ab);
+}
+
+/* Callouts: pandoc turns "> [!note]" (and tip, important, warning, caution) into a
+   <div class="note"> with a <div class="title"> inside. A rule down the left sets them apart. */
+.note,
+.tip,
+.important,
+.warning,
+.caution {
+    margin: 1.5rem 0;
+    padding: 0.25rem 1rem;
+    border-left: 4px solid;
+}
+
+/* The title sits snug above the callout's text, and the box hugs its contents. */
+.title p {
+    margin: 0;
+    font-weight: bold;
+}
+
+.title + * {
+    margin-top: 0.25rem;
+}
+
+:is(.note, .tip, .important, .warning, .caution) > :last-child {
+    margin-bottom: 0;
+}
+
+/* Footnote numbers would otherwise push their line further from the one above. */
+sup {
+    line-height: 0;
+}
+
+/* Footnote numbers in the text: small and not underlined, so they don't interrupt reading.
+   They still underline on hover and keyboard focus, so they read as links. */
+a.footnote-ref {
+    text-decoration: none;
+}
+
+a.footnote-ref sup {
+    font-size: 0.7em;
+}
+
+a.footnote-ref:hover,
+a.footnote-ref:focus-visible {
+    text-decoration: underline;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Footnotes sit under a "Sources" heading, so pandoc's divider line isn't needed. */
+.footnotes hr {
+    display: none;
+}
+
+.footnotes {
+    font-size: 0.875rem;
+}

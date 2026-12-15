@@ -1,8 +1,6 @@
 ---
-title: Home
+title: Contents
 ---
 
-Filler text: replace this with the home page.
-
-- [Part 1 sample page](part-1/hello-world.md)
-- [Part 2 sample page](part-2/equals.md)
+- [Chapter 0: Welcome](chapter-0.md)
+- [Chapter 1: What even is a program?](chapter-1.md)
