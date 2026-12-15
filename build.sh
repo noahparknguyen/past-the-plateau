@@ -11,11 +11,6 @@ cp -r style.css _redirects fonts site/
 # Copy images and other non-Markdown files, keeping their folders.
 (cd content && find . -type f ! -name '*.md' ! -path './.obsidian/*' -exec cp --parents {} ../site/ \;)
 
-# Prints a page's title as HTML, read from its YAML front matter.
-title_of() {
-  pandoc "$1" --from commonmark_x --to html5 --template <(printf '%s\n' '$title$')
-}
-
 find content -name '*.md' ! -path 'content/.obsidian/*' -print0 |
   while IFS= read -r -d '' page; do
     rel=${page#content/}        # chapter-1.md, or folder/page.md
@@ -36,7 +31,7 @@ find content -name '*.md' ! -path 'content/.obsidian/*' -print0 |
       for side in prev next; do
         if [[ $side == prev ]]; then m=$((n - 1)); else m=$((n + 1)); fi
         if [[ -f content/chapter-$m.md ]]; then
-          nav+=(--variable "$side=chapter-$m.html" --variable "$side-title=$(title_of "content/chapter-$m.md")")
+          nav+=(--variable "$side=chapter-$m.html" --variable "$side-number=$m")
         fi
       done
     fi
@@ -47,6 +42,7 @@ find content -name '*.md' ! -path 'content/.obsidian/*' -print0 |
       --to html5 \
       --template template.html \
       --lua-filter links.lua \
+      --lua-filter footnotes.lua \
       --highlight-style highlight.theme \
       --metadata lang=en-CA \
       --variable root="$root" \

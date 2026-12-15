@@ -116,9 +116,11 @@
 }
 
 /* One readable column, centred, with breathing room on small screens.
+   A "ch" is the width of the font's zero, which is wide in Atkinson Hyperlegible, so 50ch holds
+   about 70 characters of text: within the 45–90 at https://practicaltypography.com/line-length.html
    If the font files fail to load, the system's own fonts take over (from modernfontstacks.com). */
 body {
-    max-width: 70ch;
+    max-width: 50ch;
     margin: 0 auto;
     padding: 0 1rem;
     line-height: 1.6;
@@ -278,16 +280,25 @@ a.footnote-ref:focus-visible {
     text-decoration: underline;
 }
 
+/* Text for screen readers only, like "previous chapter" on the chapter links, where an arrow
+   says it on screen. The clip pattern from The A11Y Project:
+   https://www.a11yproject.com/posts/how-to-hide-content/ */
+.visually-hidden {
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+}
+
 img {
     max-width: 100%;
     height: auto;
 }
 
-/* Footnotes sit under a "Sources" heading, so pandoc's divider line isn't needed. */
-.footnotes hr {
-    display: none;
-}
-
+/* Footnotes (written by footnotes.lua) sit under a "Sources" heading. */
 .footnotes {
     font-size: 0.875rem;
 }

@@ -14,17 +14,23 @@
     <body>
         <header>
             <p><a href="${root}index.html">Past the Plateau</a></p>
-            <p>A course for Java</p>
+            <p>A Java course, not a coding course.</p>
         </header>
         <main>
             $if(chapter)$
             <nav class="chapter-nav" aria-label="Chapters">
                 $if(prev)$<a class="prev" href="$prev$" rel="prev"
-                    ><span aria-hidden="true">←</span>&nbsp;$prev-title$</a
+                    ><span aria-hidden="true">←</span
+                    >&nbsp;Chapter&nbsp;$prev-number$<span
+                        class="visually-hidden"
+                        >, previous chapter</span
+                    ></a
                 >$endif$
                 <a class="contents" href="${root}index.html">Contents</a>
                 $if(next)$<a class="next" href="$next$" rel="next"
-                    >$next-title$&nbsp;<span aria-hidden="true">→</span></a
+                    >Chapter&nbsp;$next-number$<span class="visually-hidden"
+                        >, next chapter</span
+                    >&nbsp;<span aria-hidden="true">→</span></a
                 >$endif$
             </nav>
             $endif$
@@ -32,11 +38,17 @@
             $body$ $if(chapter)$
             <nav class="chapter-nav" aria-label="Chapters, end of page">
                 $if(prev)$<a class="prev" href="$prev$" rel="prev"
-                    ><span aria-hidden="true">←</span>&nbsp;$prev-title$</a
+                    ><span aria-hidden="true">←</span
+                    >&nbsp;Chapter&nbsp;$prev-number$<span
+                        class="visually-hidden"
+                        >, previous chapter</span
+                    ></a
                 >$endif$
                 <a class="contents" href="${root}index.html">Contents</a>
                 $if(next)$<a class="next" href="$next$" rel="next"
-                    >$next-title$&nbsp;<span aria-hidden="true">→</span></a
+                    >Chapter&nbsp;$next-number$<span class="visually-hidden"
+                        >, next chapter</span
+                    >&nbsp;<span aria-hidden="true">→</span></a
                 >$endif$
             </nav>
             $endif$
