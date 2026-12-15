@@ -18,17 +18,17 @@ I'm guessing you don't have an extra 1,000 hours to learn about computer archite
 
 A **computer**, in its most basic form, is an electronic device that takes in information (**input**), processes that info using a set of stored instructions (a **program**), and produces a useful result (**output**).
 
-You might think this applies to almost any modern gadget. Take a basic coffee maker for example. You flip the switch, and it heats water. Is that a computer? Not quite. Its parts are wired to do one fixed job, and there are no stored instructions to follow. The only way to make it do something different is to rebuild it.
+You might think this applies to almost any modern gadget. Like, take a coffee maker, for example. It's electronic, you flip the switch (input), and it heats up water (output). Is that a computer? Well... not quite. Its components are all wired to do one fixed job, and there are no stored instructions it follows. If you wanted it to do something else, you'd need to rebuild it from scratch.
 
-The secret ingredient that makes a device a computer is **programmability**: what it does comes from instructions stored in its memory, and those instructions can be changed.
+The secret ingredient that makes a device a computer is **programmability**: what it does comes from instructions stored in its memory, and those instructions can be modified.
 
-Now take a modern, programmable coffee maker—the kind with a digital screen, a clock, and a "brew at 7:00 AM" timer. There's a tiny computer chip hidden behind the buttons. The plastic shell, water tank, and heating coil are just appliance parts. That chip is the actual computer, and you can see the definition at work:
+Now let's take a modern, programmable coffee maker—the kind with a digital screen, a clock, and a "brew at 7:00 AM" timer. If you smashed that thing open, you'd find a tiny computer chip hidden behind the buttons. The plastic shell, water tank, and heating coil—those are just appliance parts. That chip is the actual computer; it uses those components to carry out its instructions. Here's our definition at work:
 
 - **Input:** the time on the clock, and the buttons you press.
-- **Program:** instructions stored in the chip's memory, like "when the clock hits the brew time, turn on the heater."
+- **Program:** instructions stored in the chip's memory, like "when the clock hits this time, turn on the heater."
 - **Output:** flipping the switch that heats the water.
 
-A key part to remember here is that setting the timer isn't really programming it. You're just giving the program some input. The program itself was written by programmers long before the coffee maker reached your kitchen. Writing those instructions is the job you're here to learn.
+Try not to get confused here. You may think you're "programming" the chip because you told the coffee maker to start heating, or set the time to a specific number. But all you're doing is providing the input. You're not writing the program. The program itself was written by programmers long before the coffee maker reached your kitchen. Writing those instructions is the job you're here to learn.
 
 ## On, off, and binary
 
@@ -44,7 +44,7 @@ A computer's circuits are made of tiny wires that carry electric signals. Each s
 
 On and off—that's all the computer sees. You can probably guess where we're going with this. We represent those on and off signals using a number system called **binary**, where on stands for the number 1, and off stands for the number 0.
 
-Binary is a number system that lets us represent all sorts of information using just ones and zeros. How is a computer able to take a bunch of ones and zeros and turn them into actionable results? I dunno. That's a whole field of its own, and you don't need it to learn Java. Thanks to some super smart people from the past and their genius inventions, we now have a way to communicate with the computer.
+Binary is a number system that lets us represent all sorts of information using just ones and zeros. How is a computer able to take a bunch of ones and zeros and turn them into actionable results? I dunno. That's a whole new can of worms on its own, and you don't need it to learn Java. All you need to know is that, thanks to some super smart people from the past and their genius inventions, we now have a way to communicate with the computer.
 
 So we know what a computer is, and we know that we use binary to communicate with it. How exactly do we program it? Do we need to manually write millions of zeros and ones in order to give it instructions?
 
@@ -58,11 +58,11 @@ Writing programs as ones and zeros was slow and easy to get wrong, so programmer
 
 Alright, we're finally getting into what this course is all about: programming languages. A **programming language** is a way to write computer instructions in a human-readable format. Instead of ones and zeros, we write using a set of keywords and symbols—and when we put those instructions together, we call it **code**.
 
-More specifically, the human-readable code that you and I write is called **source code**. The binary ones and zeros that the computer runs directly are called **machine code**.[^machine-code]
+More specifically, the human-readable code that you and I will be writing is called **source code**. The binary ones and zeros that the computer runs directly are called **machine code**.[^machine-code]
 
 Think of a programming language like a real language you'd speak in everyday life. Whenever you write in your language, there are rules you must follow in order to properly communicate—grammar, punctuation, spelling, and so on. Without these rules, you'd just be writing a bunch of gibberish. Programming languages are the same. Every language follows a set of rules, and these rules are strict as heck.
 
-So strict, in fact, that if your source code breaks even _one_ rule, it gets rejected and won't be translated. Remember that source code is for us to read and write. The computer only cares about machine code, so we need a way to translate one into the other.
+So strict, in fact, that if your source code breaks even _one_ rule, it gets rejected. The computer won't try to guess what you meant. Remember that source code is for us to read and write. The computer only cares about machine code, so we need a way to translate one into the other.
 
 ## What's the difference between a compiler and an interpreter?
 
@@ -71,16 +71,16 @@ Just like in real life, if we want to communicate with someone who speaks anothe
 - A **compiler** is a program that translates your source code into another form, often machine code. Usually, it translates all of it before the program runs.
 - An **interpreter** is a program that reads your source code and carries out each instruction as it goes, one at a time. It doesn't produce machine code for you to keep; it does the work itself.[^translators]
 
-Think of it like writing a letter to a friend in Korea. A compiler works like a translator: it takes your whole letter, translates it into Korean, and sends the finished letter over all at once. An interpreter works like a live interpreter on a phone call: it reads your letter out loud in Korean, one sentence at a time, and no translated copy is ever written down.
+Think of it like following a recipe. You have this baking recipe you want to give to your friend, but your friend doesn't know your language. A compiler would translate the entire recipe into your friend's language first, before they started baking. That way they can blaze through the process as fast as possible. An interpreter would be like if you gave your friend the recipe, and they had to translate each line one at a time as they baked. They read one line, translate it, complete that step. Read another line, translate it, complete the next step. Each step is done in sequence, one by one.
 
-And who is the "friend" on the other end? That would be the **CPU** (central processing unit), the chip inside your computer that runs every instruction. When a program runs, the CPU reads its machine code one instruction after another and does the work, whether that's doing math, saving a file, or putting pixels on your screen. With an interpreter, the CPU is running the interpreter itself, which carries out your instructions for you.
+In this scenario, you are the programmer, the recipe is your source code, the translated recipe is the machine code, and your friend is the **CPU** (central processing unit), the chip inside your computer that runs every instruction. When a program runs, the CPU reads its machine code one instruction after another and does the work, whether that's doing math, saving a file, or putting pixels on your screen. With an interpreter, the CPU is running the interpreter itself, which carries out your instructions for you.
 
 As you might expect, both translators have their advantages and disadvantages:
 
-- **Compiled:** a compiled program usually runs faster, because all of the translating was done before it started. But machine code only works on the kind of computer it was compiled for: a program compiled for one type of CPU and operating system won't run on another.
+- **Compiled:** a compiled program usually runs faster, because all of the translating was done before it started. But machine code only works on the kind of computer it was compiled for. So a program compiled for one type of CPU and operating system won't run on another.
 - **Interpreted:** an interpreted program runs anywhere its interpreter is installed, but it's usually slower, since the interpreter does its work while the program runs.
 
-You'll hear people call a language "compiled" or "interpreted", but that describes how the language is usually run, not the language itself.[^jls] Some languages use both. Speed and portability are just two reasons why people choose one language over another—there are millions of nuances and differences between languages that would be impossible to list out in full.
+You'll hear people call a language "compiled" or "interpreted", but that describes how the language is usually run, not the language itself.[^jls] Some languages even use both (foreshadowing). Speed and portability are just two reasons why people choose one language over another—there are millions of nuances and differences between languages that would be impossible to list out in full. Just know that the CPU never runs the code you write directly. It only ever runs machine code, whether that's your program after a compiler has translated it, or an interpreter that's carrying out your code for you.
 
 ## A quick history
 
@@ -89,7 +89,7 @@ You probably don't have another 3,000 hours to learn about the history of comput
 - **1940s:** Early electronic computers are programmed by flipping switches and plugging in cables, or by feeding in punched paper tape and cards.[^eniac] A single typo on a card meant throwing it away and punching a whole new one.
 - **Late 1940s:** Programmers invent assembly language, which swaps out long, confusing strings of ones and zeros for short, human-readable nicknames. The earliest were single letters; today's look like `ADD` and `MOV`. It was still tedious, just slightly less painful.[^assembly]
 - **1952:** Grace Hopper's team builds A-0, one of the first compilers, and coins the word "compiler" to describe it.[^compiler-history]
-- **1957:** FORTRAN arrives as the first major "high-level" programming language, finally letting people write code using familiar math formulas instead of cryptic machine codes.[^fortran]
+- **1957:** FORTRAN arrives as one of the first widely used programming languages, finally letting people write code using familiar math formulas instead of cryptic machine codes.[^fortran]
 - **1972:** C is created, giving programmers a fast, flexible language that goes on to power major operating systems and inspire many of the languages we use today, Java included.[^c]
 - **1995:** Java is released. Hey, that's what we're trying to learn right now![^java]
 
@@ -113,7 +113,7 @@ Phew, that's a lot of preamble just for the first chapter. Don't worry, we'll ge
 
 [^compiler-history]: Yale University, "[Biography of Grace Murray Hopper](https://president.yale.edu/biography-grace-murray-hopper)": A-0 dates from 1952. Yale calls it "the first compiler", but that's debated: A-0 worked more like a loader or linker than a modern compiler, and Alick Glennie's Autocode is also from 1952. Both points, and the word "compiler": Wikipedia, "[Compiler](https://en.wikipedia.org/wiki/Compiler#History)", History section.
 
-[^fortran]: IBM, "[Fortran](https://www.ibm.com/history/fortran)".
+[^fortran]: IBM, "[Fortran](https://www.ibm.com/history/fortran)": Fortran "debuted" in 1957, and by the mid-1960s it "was used in most major data centers in the United States and parts of Europe".
 
 [^c]: Dennis M. Ritchie, C's creator, "[The Development of the C Language](https://csapp.cs.cmu.edu/2e/docs/chistory.html)" (1993): C came into being between 1969 and 1973, "the most creative period" was 1972, and Unix was rewritten in C in 1973.
 
