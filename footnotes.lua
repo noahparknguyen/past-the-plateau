@@ -25,20 +25,7 @@ local function Pandoc(doc)
     return nil
   end
 
-  -- The closing "Sources" heading moves into the section, which takes its name from it,
-  -- so screen readers announce the section as "Sources".
-  local blocks = {}
-  local heading = doc.blocks[#doc.blocks]
-  if heading and heading.t == "Header" and heading.identifier ~= "" then
-    doc.blocks:remove()
-    table.insert(blocks, pandoc.RawBlock("html", string.format(
-      '<section id="footnotes" class="footnotes" role="doc-endnotes" aria-labelledby="%s">',
-      heading.identifier)))
-    table.insert(blocks, heading)
-  else
-    table.insert(blocks, pandoc.RawBlock("html", '<section id="footnotes" class="footnotes" role="doc-endnotes">'))
-  end
-  table.insert(blocks, pandoc.RawBlock("html", "<ol>"))
+  local blocks = { pandoc.RawBlock("html", '<section id="footnotes" class="footnotes" role="doc-endnotes">\n<ol>') }
   for n, content in ipairs(notes) do
     local back = pandoc.RawInline("html", string.format(
       ' <a href="#fnref%d" class="footnote-back" role="doc-backlink" aria-label="Back to source %d in the text">↩︎</a>',

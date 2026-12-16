@@ -10,7 +10,7 @@ Each page is a Markdown file in `content/`. Pandoc turns each one into an HTML p
 
 ## Writing a page
 
-- The `title:` in a page's front matter becomes its heading, so a page has no `#` heading of its own. An optional `description:` is shown in search results and shared links.
+- The `title:` in a page's front matter becomes its heading, so a page has no `#` heading of its own. An optional `description:` is shown in search results.
 - Chapters are `content/chapter-0.md`, `content/chapter-1.md`, and so on. Each chapter links to the chapters numbered before and after it. `content/index.md` is the table of contents.
 - Links between pages point at the Markdown file, such as `[Chapter 1](chapter-1.md)`.
 - Sources are footnotes, under a closing `## Sources` heading.

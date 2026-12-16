@@ -27,11 +27,9 @@ Everyone whose work appears on the site or shaped it.
 
 - **[aria-label](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label)** on MDN and **[DPUB-ARIA 1.1](https://www.w3.org/TR/dpub-aria-1.1/)** from the W3C. Footnote links that screen readers announce as sources, with the roles for notes and links back.
 - **[How-to: Hide content](https://www.a11yproject.com/posts/how-to-hide-content/)** from The A11Y Project. Text for screen readers only, on the chapter links.
-- **[Bypass Blocks](https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks.html)** from WCAG 2.2. Why the landmarks and headings let readers skip the header, without a skip link.
 - **[font-display](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@font-face/font-display)** and **[preload](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel/preload)** on MDN, and **[Optimize Cumulative Layout Shift](https://web.dev/articles/optimize-cls)** on web.dev. Loading the fonts without moving the text.
-- **[Headers](https://developers.cloudflare.com/workers/static-assets/headers/)**, **[JavaScript Detections](https://developers.cloudflare.com/cloudflare-challenges/challenge-types/javascript-detections/)**, and **[Content compression](https://developers.cloudflare.com/speed/optimization/content/compression/)** from the Cloudflare docs. The `_headers` file, and why `no-transform` keeps Cloudflare's bot detection script off the pages but stays off the stylesheet.
+- **[Headers](https://developers.cloudflare.com/workers/static-assets/headers/)** and **[JavaScript Detections](https://developers.cloudflare.com/cloudflare-challenges/challenge-types/javascript-detections/)** from the Cloudflare docs. The `_headers` file, which keeps Cloudflare's bot detection script off the pages.
 - **[Custom 404 pages](https://developers.cloudflare.com/workers/static-assets/routing/static-site-generation/#custom-404-pages)** from the Cloudflare docs. The 404 page.
-- **[The Open Graph protocol](https://ogp.me/)**. The tags for shared links.
 
 ### Tools
 

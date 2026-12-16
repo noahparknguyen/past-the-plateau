@@ -5,9 +5,8 @@
    self-hosted from Fontsource under the SIL Open Font License 1.1 (see fonts/*-LICENSE.txt).
    Each is one variable font per style, covering every weight. Each style is split into
    two files; the browser only downloads latin-ext if a page uses those characters.
-   font-display: optional keeps the layout still: if a font is not ready when the page first
-   appears, that page keeps the fallback font. The template preloads the text font, so it is
-   usually ready. https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@font-face/font-display */
+   font-display: optional stops the text jumping when a font arrives late (that page keeps
+   the fallback instead). The template preloads the text font, so it's usually ready. */
 @font-face {
     font-family: "Atkinson Hyperlegible Next";
     font-style: normal;
@@ -301,8 +300,7 @@ img {
     height: auto;
 }
 
-/* Footnotes (written by footnotes.lua) sit under a "Sources" heading, inside their section.
-   Only the list is smaller, so the heading keeps the same size as the others. */
-.footnotes ol {
+/* Footnotes (written by footnotes.lua) sit under a "Sources" heading. */
+.footnotes {
     font-size: 0.875rem;
 }
