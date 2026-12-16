@@ -301,7 +301,8 @@ img {
     height: auto;
 }
 
-/* Footnotes (written by footnotes.lua) sit under a "Sources" heading. */
-.footnotes {
+/* Footnotes (written by footnotes.lua) sit under a "Sources" heading, inside their section.
+   Only the list is smaller, so the heading keeps the same size as the others. */
+.footnotes ol {
     font-size: 0.875rem;
 }
