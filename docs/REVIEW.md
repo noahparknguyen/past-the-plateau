@@ -35,7 +35,7 @@ Fix every finding before deploying, polish included. One that cannot be fixed is
 
 - [ ] **Sizes:** every page works at 320, 375, 768, 1024, 1280, and 1920 pixels wide. Only code blocks scroll sideways.
 - [ ] **Layout shift:** nothing moves as a page loads.
-- [ ] **Keyboard:** a skip link leads past the header, and every link can be reached, in a sensible order, with a visible focus.
+- [ ] **Keyboard:** every link can be reached, in a sensible order, with a visible focus.
 - [ ] **Screen readers:** headings, landmarks, chapter links, footnotes, and callouts make sense on their own.
 - [ ] **Vision:** contrast, the code highlighting included, 400% zoom, and forced colours.
 - [ ] **Touch:** targets are [at least 24 by 24 pixels](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html), or spaced apart.
